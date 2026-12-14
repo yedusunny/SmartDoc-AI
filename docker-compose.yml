@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: smartdoc
+      POSTGRES_PASSWORD: smartdoc
+      POSTGRES_DB: smartdoc
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartdoc"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    ports: ["8080:8080"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      DATABASE_URL: postgresql://smartdoc:smartdoc@db:5432/smartdoc
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes: [uploads:/data/uploads]
+volumes:
+  pgdata:
+  uploads:

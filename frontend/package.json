@@ -1,0 +1,16 @@
+{
+  "name": "smartdoc-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --outfile=dist/assets/app.js && cp public/index.html public/styles.css dist/ && cp public/styles.css dist/assets/styles.css",
+    "dev": "esbuild src/main.jsx --bundle --jsx=automatic --servedir=dist --outfile=dist/assets/app.js"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

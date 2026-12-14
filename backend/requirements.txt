@@ -1,0 +1,15 @@
+starlette>=1.0
+uvicorn[standard]>=0.30
+gunicorn>=22.0
+pydantic>=2.7
+python-multipart>=0.0.9
+pdfplumber>=0.11
+pypdf>=5.0
+pdf2image>=1.17
+pytesseract>=0.3.10
+Pillow>=10.0
+requests>=2.31
+openpyxl>=3.1
+reportlab>=4.0
+psycopg[binary]>=3.1
+pytest>=8.0
